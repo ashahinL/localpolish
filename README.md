@@ -56,7 +56,8 @@
   the background and a small marker counts the fixes. Click it to see the diff, then accept or
   leave it.
 - It skips single-line inputs, search boxes, code editors, fields with spellcheck off, and text
-  under four words.
+  under four words. CKEditor boxes, such as the Teams message box, still get it even though
+  Teams turns spellcheck off there.
 - Adding spaces or one period at the end reuses the current check. Accept keeps that ending.
 - Pick its languages: English, Arabic, Franco-Arabic (Arabic in Latin letters) and Other. A draft
   mostly in a language that is off is skipped. In a mixed draft, parts in a language that is off

@@ -78,6 +78,9 @@ Fix while I type reads textareas and rich editors. It skips
 single-line inputs, search boxes, CodeMirror and Monaco code editors, fields
 with spellcheck off, and text under four words. This includes fields inside
 an area that turns spellcheck off, unless the field turns it back on.
+CKEditor message boxes, such as the one in Microsoft Teams, are the one
+exception: Teams turns spellcheck off there to use its own checker, so Fix
+while I type still runs in them.
 It skips every site on the **Sites** list, including editors inside frames
 on those sites. Turn it off with its switch in the toolbar popup or the
 options page.

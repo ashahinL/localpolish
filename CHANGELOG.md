@@ -12,6 +12,7 @@ finished but not released yet waits under Unreleased. How a version ships:
 
 **Fixes**
 
+- Fix while I type now works in the Microsoft Teams message box. Teams turns spellcheck off there, and LocalPolish skipped every field with spellcheck off. CKEditor boxes are now the one exception.
 - On a narrow side panel (about 320 px), a document's toolbar stays on one row: Insert and Ask in chat show only their icons.
 
 **For contributors**
