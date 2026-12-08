@@ -50,7 +50,8 @@ export function isIdleField(el: HTMLElement): boolean {
   if (!isIdleHost(el)) return false;
   const role = el.getAttribute('role');
   if (role === 'searchbox' || role === 'combobox') return false;
-  if (!el.spellcheck) return false;
+  // Teams turns spellcheck off on its CKEditor message box to use its own checker.
+  if (!el.spellcheck && !el.classList.contains('ck-editor__editable')) return false;
   return el.closest('.cm-editor, .CodeMirror, .monaco-editor') === null;
 }
 

@@ -698,6 +698,24 @@ test.describe('idle fix', () => {
     await expect(page.locator('.lp-mark')).toHaveCount(1);
   });
 
+  test('a rich editor with spellcheck off sends nothing', async ({ page }) => {
+    await startIdle(page, [[{ type: 'done', text: 'I went home today.' }]]);
+    await page.locator('#ce-nospell').click();
+    await page.keyboard.type('i went home today');
+    await pause(page);
+    expect(await requests(page)).toBe(0);
+    await expect(page.locator('.lp-mark')).toHaveCount(0);
+  });
+
+  test('a CKEditor box with spellcheck off still gets idle Fix', async ({ page }) => {
+    await startIdle(page, [[{ type: 'done', text: 'I went home today.' }]]);
+    await page.locator('#ck').click();
+    await page.keyboard.type('i went home today');
+    await pause(page);
+    expect(await requests(page)).toBe(1);
+    await expect(page.locator('.lp-mark')).toHaveCount(1);
+  });
+
   test('a single-line input sends nothing', async ({ page }) => {
     await startIdle(page, [[{ type: 'done', text: 'This has more than five words.' }]]);
     await page.locator('#inp').click();
